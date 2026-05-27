@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>华润电力深汕四足机器人智能巡检实施情况展示</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 1200px;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #172033;
+      background:
+        linear-gradient(135deg, rgba(13, 148, 136, .08), transparent 30%),
+        linear-gradient(225deg, rgba(37, 99, 235, .07), transparent 32%),
+        #eef3f6;
+    }
+    .page { max-width: 1720px; margin: 0 auto; padding: 28px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr .6fr;
+      overflow: hidden;
+      border-radius: 10px;
+      color: #fff;
+      background: #0f172a;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, .14);
+    }
+    .hero-main { padding: 34px 38px; background: linear-gradient(120deg, #0f172a 0%, #12313a 100%); }
+    .hero-side { padding: 34px; border-left: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); }
+    .tag { display: inline-block; padding: 6px 12px; border: 1px solid rgba(94,234,212,.35); border-radius: 4px; color: #ccfbf1; background: rgba(20,184,166,.12); font-size: 14px; }
+    h1 { margin: 18px 0 12px; font-size: 36px; line-height: 1.25; letter-spacing: 0; }
+    .subtitle { margin: 0; font-size: 18px; line-height: 1.8; color: #dbeafe; }
+    .goal-title { margin: 0 0 14px; color: #99f6e4; font-weight: 700; }
+    .goal { margin: 0; font-size: 22px; line-height: 1.7; font-weight: 700; }
+    .section {
+      margin-top: 22px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 10px;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, .09);
+    }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 18px; }
+    .eyebrow { margin-bottom: 8px; color: #0f766e; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+    h2 { margin: 0; font-size: 24px; }
+    h2::before { content: ""; display: inline-block; width: 4px; height: 22px; margin-right: 10px; border-radius: 99px; background: linear-gradient(#0f766e, #0284c7); vertical-align: -4px; }
+    .section-note { max-width: 700px; margin: 0; text-align: right; color: #64748b; font-size: 14px; line-height: 1.7; }
+    .overview { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .metric, .card, .issue, .flow-item {
+      border: 1px solid #dbe3ea;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .metric { padding: 16px; }
+    .metric .icon, .card .icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 13px; border-radius: 6px; color: #fff; background: #0f766e; font-weight: 800; }
+    .label { color: #64748b; font-size: 14px; }
+    .value { margin-top: 8px; min-height: 48px; color: #0f172a; font-size: 17px; font-weight: 800; line-height: 1.45; }
+    .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tech-card { padding: 18px; border: 1px solid #dbe3ea; border-radius: 8px; background: #fff; }
+    .tech-card b { display: block; margin-bottom: 10px; color: #0f172a; font-size: 17px; }
+    .tech-card p { margin: 0; color: #475569; font-size: 14px; line-height: 1.75; }
+    .data-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+    .data-item { padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+    .data-item strong { display: block; margin-bottom: 7px; color: #0f766e; font-size: 14px; }
+    .data-item span { color: #334155; font-size: 13px; line-height: 1.65; }
+    .flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+    .flow-item { position: relative; padding: 15px; background: #fff; }
+    .flow-item:not(:last-child)::after { content: "→"; position: absolute; right: -13px; top: 29px; color: #0f766e; font-size: 20px; font-weight: 900; z-index: 2; }
+    .step-no { color: #0f766e; font-size: 13px; font-weight: 800; }
+    .flow-title { margin: 8px 0 8px; min-height: 44px; font-size: 16px; font-weight: 800; line-height: 1.4; }
+    .flow-text { margin: 0; color: #64748b; font-size: 13px; line-height: 1.65; }
+    .media-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .media-card { overflow: hidden; border: 1px solid #dbe3ea; border-radius: 8px; background: #0f172a; }
+    .media-card img, .media-card video { display: block; width: 100%; height: 430px; object-fit: cover; background: #020617; }
+    .media-card video { object-fit: contain; }
+    .media-caption { display: flex; justify-content: space-between; gap: 16px; padding: 13px 16px; color: #dbeafe; background: #0f172a; }
+    .media-caption strong { color: #fff; font-size: 15px; }
+    .media-caption span { color: #94a3b8; font-size: 13px; }
+    .two-col { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card { padding: 16px; }
+    .card h3 { margin: 0 0 10px; font-size: 18px; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { position: relative; padding-left: 20px; margin: 8px 0; color: #334155; font-size: 14px; line-height: 1.65; }
+    li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #0f766e; font-weight: 900; }
+    .issues { display: grid; gap: 12px; }
+    .issue { padding: 15px; background: #fff; }
+    .issue-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
+    .issue h3 { margin: 0; font-size: 16px; }
+    .status { flex: 0 0 auto; padding: 4px 9px; border-radius: 4px; border: 1px solid #bae6fd; background: #f0f9ff; color: #0369a1; font-size: 12px; font-weight: 800; }
+    .status.warn { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+    .status.risk { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+    .status.ok { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+    .issue dl { display: grid; grid-template-columns: 78px 1fr; gap: 3px 10px; margin: 0; font-size: 13px; line-height: 1.6; }
+    .issue dt { color: #64748b; font-weight: 800; }
+    .issue dd { margin: 0; color: #334155; }
+    .summary { color: #fff; background: #0f172a; border-color: #0f172a; }
+    .summary-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 26px; }
+    .summary p { margin: 18px 0 0; color: #e2e8f0; font-size: 18px; line-height: 1.9; }
+    .loop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .loop div { min-height: 96px; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.06); }
+    .loop span { display: block; margin-bottom: 20px; color: #99f6e4; font-size: 13px; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 8px; background: #fff; }
+    th { padding: 14px 18px; color: #fff; background: #0f172a; text-align: left; }
+    td { padding: 12px 18px; border-top: 1px solid #dbe3ea; color: #334155; font-size: 14px; line-height: 1.6; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    td:first-child { color: #0f172a; font-weight: 800; }
+    .assistant { display: grid; grid-template-columns: 410px 1fr; gap: 18px; }
+    .questions { display: grid; gap: 10px; }
+    .questions button {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #dbe3ea;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #172033;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .questions button.active { border-color: #0f766e; background: #0f766e; color: #fff; }
+    .answer { min-height: 310px; padding: 24px; border-radius: 8px; color: #fff; background: #0f172a; }
+    .answer-title { margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.12); color: #99f6e4; font-size: 15px; font-weight: 800; }
+    .answer h3 { margin: 0 0 16px; font-size: 22px; }
+    .answer p { margin: 0; color: #e2e8f0; font-size: 19px; line-height: 2; }
+    .answer-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+    .answer-tags span { padding: 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; background: rgba(255,255,255,.06); color: #ccfbf1; text-align: center; font-size: 14px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-main">
+        <span class="tag">现场部署与应用验证</span>
+        <h1>华润电力深汕四足机器人智能巡检实施情况展示</h1>
+        <p class="subtitle">基于四足机器人、机械臂双光相机、5G专网和巡检平台的现场部署与应用验证</p>
+      </div>
+      <div class="hero-side">
+        <p class="goal-title">建设目标</p>
+        <p class="goal">形成机器人巡检基础闭环，并为后续AI原生巡检平台建设提供现场基础。</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="eyebrow">PROJECT OVERVIEW</div><h2>顶部总览</h2></div>
+        <p class="section-note">深汕电厂汽机房为主要应用场景，当前处于现场部署、联调验证与试运行优化阶段。</p>
+      </div>
+      <div class="overview">
+        <div class="metric"><div class="icon">场</div><div class="label">应用场景</div><div class="value">深汕电厂汽机房</div></div>
+        <div class="metric"><div class="icon">机</div><div class="label">机器人类型</div><div class="value">四足机器人</div></div>
+        <div class="metric"><div class="icon">采</div><div class="label">采集设备</div><div class="value">机械臂双光相机</div></div>
+        <div class="metric"><div class="icon">网</div><div class="label">通信方式</div><div class="value">5G专网</div></div>
+        <div class="metric"><div class="icon">平</div><div class="label">平台基础</div><div class="value">巡检平台</div></div>
+        <div class="metric"><div class="icon">阶</div><div class="label">当前阶段</div><div class="value">现场部署、联调验证与试运行优化</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="eyebrow">TECHNICAL BASIS</div><h2>厂家对接已确认内容</h2></div>
+        <p class="section-note">当前已明确设备分工、平台职责、接口范围和算法接入边界。</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <b>机器人侧分工</b>
+          <p>本体侧负责运控和运动信息，机载算力侧运行 SLAM、导航和巡检执行服务；平台侧不直接控制每一步底层运动，主要下发任务和点位执行要求。</p>
+        </div>
+        <div class="tech-card">
+          <b>任务下发形态</b>
+          <p>现阶段更接近“任务列表/点位序列”下发，而不是开放格式的底层几何路径。任务字段可包含巡检类型、任务编码、优先级、设备列表和执行周期。</p>
+        </div>
+        <div class="tech-card">
+          <b>断网连续执行</b>
+          <p>厂家方案支持设备侧在网络异常时继续完成既定巡检流程，网络恢复后再回传识别结果和状态数据；后续需要重点验证断点续传和结果去重。</p>
+        </div>
+        <div class="tech-card">
+          <b>通信规约能力</b>
+          <p>规约采用 TCP 通信，覆盖注册、心跳、模型同步、任务控制、任务下发、运行状态上报和识别结果上报；识别结果可带图片、视频、红外图谱和告警等级。</p>
+        </div>
+        <div class="tech-card">
+          <b>双光相机参数</b>
+          <p>热成像分辨率 384×288，可见光分辨率 1920×1080；支持点、线、框测温，测温范围 -20℃~650℃，精度为 ±2℃ 或读数的 ±2%。</p>
+        </div>
+        <div class="tech-card">
+          <b>AI接入边界</b>
+          <p>近期更适合从平台侧接入算法服务和任务策略，不替换底层导航。可先做点位纠偏、表计识别增强、异常原因分析、处置建议和工单闭环。</p>
+        </div>
+      </div>
+      <div class="data-strip">
+        <div class="data-item"><strong>状态数据</strong><span>水平速度、行驶里程、电池电量、充电电流、电池电压、电池温度、机身温度</span></div>
+        <div class="data-item"><strong>识别类型</strong><span>表计读取、位置状态识别、设备外观查看、红外测温、声音检测、闪烁检测</span></div>
+        <div class="data-item"><strong>采集文件</strong><span>红外图谱、可见光照片、音频、视频，可关联任务执行 ID 和点位结果</span></div>
+        <div class="data-item"><strong>告警等级</strong><span>正常、预警、一般警告、严重警告、危急警告，用于风险分级和异常闭环</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="eyebrow">CURRENT WORKFLOW</div><h2>当前机器人巡检怎么做</h2></div>
+        <p class="section-note">当前业务链路以平台配置为起点，以结果回传和人员处理为闭环终点。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-item"><div class="step-no">01</div><div class="flow-title">巡检平台配置任务</div><p class="flow-text">配置巡检路线、点位、识别对象和任务计划</p></div>
+        <div class="flow-item"><div class="step-no">02</div><div class="flow-title">5G专网下发任务</div><p class="flow-text">通过现场5G专网实现任务下发、状态回传和数据上传</p></div>
+        <div class="flow-item"><div class="step-no">03</div><div class="flow-title">四足机器人执行路线</div><p class="flow-text">机器人按照既定路线开展汽机房巡检</p></div>
+        <div class="flow-item"><div class="step-no">04</div><div class="flow-title">机械臂双光相机采集图像</div><p class="flow-text">机械臂调整相机姿态，采集可见光和红外图像</p></div>
+        <div class="flow-item"><div class="step-no">05</div><div class="flow-title">AI识别分析</div><p class="flow-text">对仪表读数、设备状态、异常情况进行识别</p></div>
+        <div class="flow-item"><div class="step-no">06</div><div class="flow-title">巡检结果回传平台</div><p class="flow-text">图片、识别结果和任务状态回传至巡检平台</p></div>
+        <div class="flow-item"><div class="step-no">07</div><div class="flow-title">人员查看与问题处理</div><p class="flow-text">运维人员在平台查看结果，并对异常情况进行确认和处理</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="eyebrow">FIELD MATERIALS</div><h2>平台截图与现场视频</h2></div>
+        <p class="section-note">平台运行界面和现场视频反映当前四足机器人巡检平台形态与现场试运行情况。</p>
+      </div>
+      <div class="media-grid">
+        <div class="media-card">
+          <img src="assets/platform-screenshot.jpg" alt="四足机器人巡检平台截图" />
+          <div class="media-caption"><strong>四足机器人巡检平台截图</strong><span>任务、状态、告警、识别结果集中呈现</span></div>
+        </div>
+        <div class="media-card">
+          <video src="assets/onsite-video.mp4" controls preload="metadata"></video>
+          <div class="media-caption"><strong>现场巡检视频</strong><span>机器人现场试运行过程记录</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="section">
+        <div class="section-head">
+          <div><div class="eyebrow">IMPLEMENTATION</div><h2>当前已经做了哪些</h2></div>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="icon">服</div><h3>平台与服务器部署</h3><ul><li>已完成项目服务器部署</li><li>已完成巡检平台搭建</li><li>已完成服务器 IP 修改</li><li>巡检平台已具备任务配置、设备状态查看、图片回传、识别结果展示等基础功能</li></ul></div>
+          <div class="card"><div class="icon">5G</div><h3>网络与通信链路</h3><ul><li>已完成5G通信链路调试</li><li>已实现机器人远程控制、状态回传和数据上传</li><li>为后续机器人稳定巡检和数据回传提供通信基础</li></ul></div>
+          <div class="card"><div class="icon">线</div><h3>现场路线与点位</h3><ul><li>已完成汽机房区域路线规划和点位采集</li><li>已开展全站巡检任务测试</li><li>已验证机器人按既定路线执行巡检任务的可行性</li></ul></div>
+          <div class="card"><div class="icon">识</div><h3>图像采集与识别</h3><ul><li>已实现机械臂双光相机采集图像</li><li>已开展部分设备、仪表、点位识别测试</li><li>正在推进识别算法优化和纠偏算法部署</li></ul></div>
+          <div class="card"><div class="icon">智</div><h3>智慧平台对接</h3><ul><li>已完成智慧平台单点登录对接</li><li>已完成数据同步对接</li><li>为后续与智慧电厂平台融合展示和业务联动提供基础</li></ul></div>
+          <div class="card"><div class="icon">测</div><h3>现场专项测试</h3><ul><li>已开展现场通行能力测试</li><li>已开展充电板充电速度测试</li><li>已开展全站任务试运行</li><li>已推进麒麟系统正版授权相关工作</li></ul></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div><div class="eyebrow">ISSUES</div><h2>当前发现的问题</h2></div>
+        </div>
+        <div class="issues">
+          <div class="issue"><div class="issue-top"><h3>1. 部分点位拍照位置偏下</h3><span class="status">进行中</span></div><dl><dt>现场现象</dt><dd>全站巡检后发现，部分巡检点位拍照角度存在偏下问题。</dd><dt>影响</dt><dd>导致识别对象不完整，影响识别准确性。</dd><dt>处理措施</dt><dd>待技术人员开发并部署纠偏算法后进行现场测试。</dd></dl></div>
+          <div class="issue"><div class="issue-top"><h3>2. 部分液晶表计反光导致识别困难</h3><span class="status warn">待优化</span></div><dl><dt>现场现象</dt><dd>部分液晶表计因现场光照和屏幕反光，无法稳定识别。</dd><dt>影响</dt><dd>影响液晶表计类点位识别准确性。</dd><dt>处理措施</dt><dd>正在研究图像采集角度调整、补光优化和算法适配方案。</dd></dl></div>
+          <div class="issue"><div class="issue-top"><h3>3. 充电板充电速度偏慢</h3><span class="status risk">待厂家优化</span></div><dl><dt>现场现象</dt><dd>充电板充电速度偏慢，测试中电量由11%充至85%约需5小时。</dd><dt>影响</dt><dd>影响机器人连续巡检和自动回充后的快速恢复能力。</dd><dt>处理措施</dt><dd>厂家正在进一步研究优化充电速度。</dd></dl></div>
+          <div class="issue"><div class="issue-top"><h3>4. 复杂场景下连续稳定运行仍需验证</h3><span class="status ok">持续验证</span></div><dl><dt>现场现象</dt><dd>全站巡检任务已开展，但复杂环境、动态障碍、狭窄通道等场景仍需持续测试。</dd><dt>影响</dt><dd>影响后续长期试运行和项目验收效果。</dd><dt>处理措施</dt><dd>后续继续开展试运行全站任务，验证巡检稳定性和任务完整性。</dd></dl></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section summary">
+      <div class="summary-grid">
+        <div>
+          <div class="eyebrow" style="color:#99f6e4;">CAPABILITY SUMMARY</div>
+          <h2>当前实施能力总结</h2>
+          <p>当前深汕四足机器人巡检已初步形成“任务配置—路线执行—图像采集—AI识别—结果回传—平台查看”的基础巡检闭环，具备机器人现场巡检、远程控制、状态回传、图像采集、部分识别结果展示和智慧平台初步对接能力。当前重点仍是现场部署、联调验证、问题整改和试运行优化。</p>
+        </div>
+        <div class="loop">
+          <div><span>01</span>任务配置</div><div><span>02</span>路线执行</div><div><span>03</span>图像采集</div>
+          <div><span>04</span>AI识别</div><div><span>05</span>结果回传</div><div><span>06</span>平台查看</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="eyebrow">AI NATIVE ROADMAP</div><h2>后续我们对照做哪些AI原生能力</h2></div>
+        <p class="section-note">将当前已形成的现场实施能力，升级为可复制、可沉淀、可联动的AI原生巡检平台能力。</p>
+      </div>
+      <table>
+        <thead><tr><th>当前深汕实施能力</th><th>后续我们重点做</th></tr></thead>
+        <tbody>
+          <tr><td>固定路线巡检</td><td>任务驱动的动态调度与路径调整</td></tr>
+          <tr><td>人工配置点位和路线</td><td>AI辅助生成巡检任务、巡检路线和点位策略</td></tr>
+          <tr><td>单点位图像识别</td><td>多模态识别，包括可见光、红外、声音、振动等数据融合</td></tr>
+          <tr><td>识别结果展示</td><td>异常原因分析、风险判断和处置建议生成</td></tr>
+          <tr><td>单台四足机器人应用</td><td>多类型机器人统一接入，包括四足机器人、无人机、人形机器人等</td></tr>
+          <tr><td>平台查看巡检结果</td><td>自然语言交互、AI助手问答和结果解释</td></tr>
+          <tr><td>巡检数据分散留存</td><td>巡检数据库、知识库、经验库持续沉淀</td></tr>
+          <tr><td>现场试运行验证</td><td>可复制推广的AI原生巡检平台能力建设</td></tr>
+          <tr><td>发现问题后人工处理</td><td>智能体辅助分析、工单联动和闭环跟踪</td></tr>
+          <tr><td>依赖厂家平台能力</td><td>建设自主可控的业务中台、算法能力和智能体框架</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="eyebrow">AI ASSISTANT</div><h2>AI助手问答</h2></div>
+        <p class="section-note">围绕当前实施状态、现场问题和后续AI原生升级形成结构化问答。</p>
+      </div>
+      <div class="assistant">
+        <div class="questions" id="questions"></div>
+        <div class="answer">
+          <div class="answer-title">AI原生巡检平台助手</div>
+          <h3 id="answerQuestion"></h3>
+          <p id="answerText"></p>
+          <div class="answer-tags"><span>现场实施验证</span><span>问题整改优化</span><span>AI原生升级</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const answers = [
+      {
+        q: '现在深汕机器人巡检是怎么做的？',
+        a: '当前深汕电厂汽机房巡检以巡检平台为任务入口，通过现场5G专网向四足机器人下发任务。机器人按既定路线行走，机械臂双光相机采集可见光和红外图像，平台侧进行AI识别分析，并将图片、识别结果和任务状态回传至巡检平台，最终由运维人员查看、确认和处理异常。'
+      },
+      {
+        q: '当前已经完成了哪些实施内容？',
+        a: '目前已完成项目服务器部署、巡检平台搭建、服务器IP修改、5G通信链路调试、汽机房路线规划和点位采集，并开展全站巡检任务测试。同步完成智慧平台单点登录和数据同步对接，机械臂双光相机采集、部分设备和仪表识别测试、现场通行能力与充电专项测试正在持续推进。'
+      },
+      {
+        q: '现场暴露了哪些主要问题？',
+        a: '现场主要问题集中在采集质量、特殊表计识别、充电恢复效率和连续运行能力四个方面。包括部分点位拍照角度偏下、液晶表计反光影响识别、充电板充电速度偏慢，以及复杂环境和动态障碍下的长期稳定运行仍需继续验证。'
+      },
+      {
+        q: '后续我们基于现有实施基础重点做什么？',
+        a: '后续重点是在现有现场部署和试运行基础上，推进AI原生能力升级。核心方向包括任务驱动的动态调度、AI辅助路线和点位生成、多模态识别融合、异常原因分析与处置建议、智能体辅助闭环跟踪，以及自主可控的业务中台、算法能力和智能体框架建设。'
+      },
+      {
+        q: 'AI原生巡检平台相比传统巡检平台有什么不同？',
+        a: '传统巡检平台侧重任务配置、结果展示和设备接入，AI原生巡检平台则强调以数据、模型和智能体驱动业务闭环。它不仅展示识别结果，还能理解巡检任务、分析异常原因、生成风险判断和处置建议，并通过知识库和经验库持续沉淀，支撑多类型机器人统一接入和可复制推广。'
+      }
+    ];
+
+    const questionBox = document.getElementById('questions');
+    const answerQuestion = document.getElementById('answerQuestion');
+    const answerText = document.getElementById('answerText');
+
+    function renderAnswer(index) {
+      answerQuestion.textContent = answers[index].q;
+      answerText.textContent = answers[index].a;
+      [...questionBox.children].forEach((button, i) => button.classList.toggle('active', i === index));
+    }
+
+    answers.forEach((item, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = item.q;
+      button.addEventListener('click', () => renderAnswer(index));
+      questionBox.appendChild(button);
+    });
+
+    renderAnswer(0);
+  </script>
+</body>
+</html>
